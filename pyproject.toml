@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "irminsul"
+version = "0.1.0"
+description = "Holographic knowledge consolidation + budget-aware context augmentation for any LLM agent — deterministic, model-free, replayable."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "ArisRhiannon" }]
+keywords = ["llm", "agent", "memory", "hyperdimensional-computing", "vsa", "rag",
+            "context", "knowledge-graph", "holographic", "long-term-memory"]
+classifiers = [
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Intended Audience :: Developers",
+]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+tiktoken = ["tiktoken>=0.5"]          # accurate token counting (optional; a heuristic ships by default)
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/ArisRhiannon/Irminsul"
+Source = "https://github.com/ArisRhiannon/Irminsul"
+
+[project.scripts]
+irminsul = "irminsul.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["irminsul*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
